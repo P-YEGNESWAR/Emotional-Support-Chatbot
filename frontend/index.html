@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuddyBloom | Your Support Friend</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="shell">
+        <aside class="hero-panel">
+            <div class="brand-pill">BuddyBloom</div>
+            <h1>Your cartoon support friend for tough, messy, real days.</h1>
+            <p class="hero-copy">
+                Meet Buddy, a warm AI companion that listens, reacts with feeling, and talks to you like a kind friend when you need emotional support.
+            </p>
+            <div class="avatar-card">
+                <div class="avatar-face" id="avatarFace" data-mood="neutral">
+                    <div class="face-orb">
+                        <div class="eyes">
+                            <span class="eye"></span>
+                            <span class="eye"></span>
+                        </div>
+                        <div class="mouth" id="avatarMouth"></div>
+                        <div class="cheeks">
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <p class="eyebrow">Buddy's current vibe</p>
+                    <h2 id="avatarLabel">Calm and ready</h2>
+                    <p id="avatarHint">Buddy changes expression and tone based on what you share, just like a caring friend would.</p>
+                </div>
+            </div>
+            <div class="comfort-panel">
+                <p class="eyebrow">Start gently</p>
+                <div class="starter-chips">
+                    <button class="starter-chip" data-message="I feel lonely today.">I feel lonely</button>
+                    <button class="starter-chip" data-message="I am stressed and overwhelmed.">I am stressed</button>
+                    <button class="starter-chip" data-message="Something good happened and I want to share it.">I have good news</button>
+                </div>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span>🌤️</span>
+                    <p>Emotion-aware reactions from Buddy</p>
+                </div>
+                <div class="feature-card">
+                    <span>🫶</span>
+                    <p>Friend-like comfort, check-ins, and gentle support</p>
+                </div>
+                <div class="feature-card">
+                    <span>🌍</span>
+                    <p>Guest mode for easy sharing with other people</p>
+                </div>
+            </div>
+        </aside>
+
+        <main class="app-panel">
+            <section class="auth-panel" id="authPanel">
+                <div class="tabs">
+                    <button class="tab active" data-tab="login">Login</button>
+                    <button class="tab" data-tab="signup">Signup</button>
+                </div>
+
+                <form class="auth-form active" id="loginForm">
+                    <h2>Welcome back</h2>
+                    <p>Log in to keep talking with Buddy.</p>
+                    <label>
+                        Username
+                        <input type="text" name="username" placeholder="Enter username" required>
+                    </label>
+                    <label>
+                        Password
+                        <input type="password" name="password" placeholder="Enter password" required>
+                    </label>
+                    <button type="submit">Login</button>
+                </form>
+
+                <form class="auth-form" id="signupForm">
+                    <h2>Create account</h2>
+                    <p>Make your own space with Buddy in under a minute.</p>
+                    <label>
+                        Username
+                        <input type="text" name="username" placeholder="Choose username" required>
+                    </label>
+                    <label>
+                        Password
+                        <input type="password" name="password" placeholder="Create password" required>
+                    </label>
+                    <button type="submit">Signup</button>
+                </form>
+
+                <div class="guest-card">
+                    <h3>Or jump in now</h3>
+                    <p>Guest mode lets anyone open the site and start chatting right away.</p>
+                    <button class="guest-button" id="guestButton" type="button">Continue as guest</button>
+                </div>
+
+                <p class="status-message" id="authMessage"></p>
+            </section>
+
+            <section class="chat-panel hidden" id="chatPanel">
+                <header class="chat-header">
+                    <div>
+                        <p class="eyebrow">Talking with Buddy</p>
+                        <h2 id="usernameLabel"></h2>
+                    </div>
+                    <button class="ghost-button" id="logoutButton">Logout</button>
+                </header>
+
+                <div class="chat-stream" id="chatStream"></div>
+
+                <form class="composer" id="chatForm">
+                    <input id="messageInput" type="text" placeholder="Tell Buddy what is on your mind..." maxlength="600" autocomplete="off" required>
+                    <button type="submit">Send to Buddy</button>
+                </form>
+                <p class="status-message" id="chatMessage"></p>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

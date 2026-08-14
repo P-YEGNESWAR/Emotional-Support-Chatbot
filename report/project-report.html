@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Emotional Support Chatbot Project Report</title>
+    <style>
+        :root {
+            --ink: #1f2937;
+            --muted: #5b6472;
+            --accent: #e76f51;
+            --accent-soft: #fef0ea;
+            --line: #d8dee9;
+            --panel: #ffffff;
+            --bg: #fffaf4;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Georgia", "Times New Roman", serif;
+            color: var(--ink);
+            background: var(--bg);
+            line-height: 1.65;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background: var(--panel);
+            padding: 22mm 18mm;
+            page-break-after: always;
+        }
+
+        .page:last-child {
+            page-break-after: auto;
+        }
+
+        h1, h2, h3 {
+            margin: 0 0 10px;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 30px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 22px;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 6px;
+            margin-top: 16px;
+        }
+
+        h3 {
+            font-size: 18px;
+            margin-top: 14px;
+        }
+
+        p {
+            margin: 0 0 12px;
+            font-size: 14px;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin: 0 0 12px 20px;
+            font-size: 14px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        .cover {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            border: 2px solid var(--accent);
+        }
+
+        .cover .dept {
+            font-size: 18px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .cover .subtitle {
+            font-size: 18px;
+            color: var(--muted);
+            margin: 12px 0 28px;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 10px 18px;
+            text-align: left;
+            margin-top: 30px;
+            padding: 18px;
+            border: 1px solid var(--line);
+            background: #fff;
+        }
+
+        .label {
+            font-weight: 700;
+        }
+
+        .highlight {
+            padding: 12px 14px;
+            border-left: 4px solid var(--accent);
+            background: var(--accent-soft);
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0 16px;
+            font-size: 14px;
+        }
+
+        th, td {
+            border: 1px solid var(--line);
+            padding: 10px;
+            vertical-align: top;
+        }
+
+        th {
+            background: #f8f1eb;
+            text-align: left;
+        }
+
+        .diagram {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin: 16px 0;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .diagram div {
+            padding: 14px 10px;
+            border: 1px solid var(--line);
+            background: #fff;
+        }
+
+        .caption {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 6px;
+        }
+
+        .screenshot-box {
+            border: 1px dashed var(--line);
+            height: 210px;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            padding: 16px;
+            margin: 12px 0 6px;
+            background: #fcfcfc;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .footer-note {
+            margin-top: 28px;
+            font-size: 12px;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .page {
+                margin: 0;
+                width: auto;
+                min-height: auto;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="page cover">
+        <div class="dept">Final Year Mini Project Report</div>
+        <h1>AI-Powered Emotional Support Chatbot with Sentiment Analysis</h1>
+        <p class="subtitle">A full-stack web application for supportive conversation, emotion detection, and secure chat history management.</p>
+
+        <div class="meta-grid">
+            <div class="label">Submitted By</div>
+            <div>P. Yegneswar</div>
+            <div class="label">Course</div>
+            <div>Bachelor of Technology / Computer Science Project</div>
+            <div class="label">Project Type</div>
+            <div>Full-Stack Web Application with AI/NLP Features</div>
+            <div class="label">Technology Stack</div>
+            <div>HTML, CSS, JavaScript, Python Flask, SQLite, TextBlob, OpenAI API (optional)</div>
+            <div class="label">Academic Year</div>
+            <div>2025-2026</div>
+            <div class="label">Project Title</div>
+            <div>AI-Powered Emotional Support Chatbot with Sentiment Analysis</div>
+        </div>
+
+        <p class="footer-note">Replace institution name, guide name, register number, and department details if your college requires them on the cover page.</p>
+    </section>
+
+    <section class="page">
+        <h2>Abstract</h2>
+        <p>
+            The AI-Powered Emotional Support Chatbot with Sentiment Analysis is a web-based application designed to provide users with a safe, private, and supportive digital conversation space. The system allows users to create accounts, log in securely, chat with an AI assistant, and receive responses based on the emotional tone detected in their messages. The chatbot identifies emotions such as happy, sad, angry, and neutral using Natural Language Processing techniques and then generates suitable empathetic replies.
+        </p>
+        <p>
+            The application is developed using HTML, CSS, and JavaScript for the frontend, Python Flask for the backend, SQLite for data storage, and TextBlob-based sentiment analysis for emotion detection. The system also stores chat history with timestamps, enabling users to revisit earlier interactions. An avatar-style emotion indicator is included to make the interface more engaging and interactive.
+        </p>
+        <p>
+            This project demonstrates a practical use of AI and NLP in mental wellness support. It combines user authentication, database integration, real-time conversation flow, and emotion-aware computing in a single full-stack application. The project is useful for academic submission because it addresses a real-world problem while remaining technically manageable and easy to explain during project evaluation and viva.
+        </p>
+
+        <h2>Problem Statement</h2>
+        <p>
+            Many users seek a comfortable space to express emotions, but immediate human support may not always be available. Traditional chat applications do not understand emotional context and provide no guidance or emotional awareness. Therefore, there is a need for a chatbot system that can detect user sentiment from text and respond in a more supportive, human-like, and context-aware manner.
+        </p>
+
+        <h2>Objectives</h2>
+        <ul>
+            <li>To build a secure web application with signup and login functionality.</li>
+            <li>To create a chatbot capable of detecting user emotion from text messages.</li>
+            <li>To generate supportive and empathetic responses based on detected sentiment.</li>
+            <li>To maintain chat history using a relational database.</li>
+            <li>To design a modern and user-friendly chat interface with emotion-based avatar updates.</li>
+        </ul>
+
+        <h2>Scope of the Project</h2>
+        <p>
+            The scope of this project is limited to text-based emotional support conversations within a web browser. The chatbot is not intended to replace a therapist or emergency response service. Instead, it offers general emotional support, basic mood recognition, and a structured chat experience for educational and demonstration purposes.
+        </p>
+    </section>
+
+    <section class="page">
+        <h2>System Requirements</h2>
+        <h3>Hardware Requirements</h3>
+        <ul>
+            <li>Processor: Intel i3 / Apple Silicon / equivalent or above</li>
+            <li>RAM: Minimum 4 GB</li>
+            <li>Storage: 500 MB free disk space</li>
+            <li>Display: Standard monitor or laptop screen</li>
+        </ul>
+
+        <h3>Software Requirements</h3>
+        <ul>
+            <li>Operating System: Windows, macOS, or Linux</li>
+            <li>Frontend: HTML5, CSS3, JavaScript</li>
+            <li>Backend: Python 3 with Flask</li>
+            <li>Database: SQLite</li>
+            <li>Libraries: TextBlob, Werkzeug Security, OpenAI SDK (optional)</li>
+            <li>Browser: Google Chrome, Microsoft Edge, Mozilla Firefox, or Safari</li>
+        </ul>
+
+        <h2>Proposed System</h2>
+        <div class="highlight">
+            The proposed system is a browser-based application that authenticates users, accepts text messages, detects sentiment, produces an emotionally appropriate response, and stores complete chat history in a database.
+        </div>
+        <p>
+            The frontend provides a WhatsApp-style interface where the user can sign up, log in, and interact with the chatbot. The backend, built with Flask, processes incoming messages and routes them to the emotion detection module. Based on the result, the response generator creates supportive output. All messages are stored in SQLite and loaded again when the same user logs in later.
+        </p>
+
+        <h2>System Architecture</h2>
+        <div class="diagram">
+            <div>User Interface</div>
+            <div>Flask API</div>
+            <div>Emotion Detection</div>
+            <div>Response Engine</div>
+            <div>SQLite Database</div>
+        </div>
+        <p class="caption">Figure 1: High-level architecture of the AI emotional support chatbot.</p>
+
+        <h2>Modules Description</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Module</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>User Authentication</td>
+                    <td>Handles signup, login, logout, password hashing, and session-based access control.</td>
+                </tr>
+                <tr>
+                    <td>Chat Interface</td>
+                    <td>Displays messages in a modern chat layout with timestamps and auto-scroll.</td>
+                </tr>
+                <tr>
+                    <td>Emotion Detection</td>
+                    <td>Analyzes input text and classifies emotion as happy, sad, angry, or neutral.</td>
+                </tr>
+                <tr>
+                    <td>Response Generator</td>
+                    <td>Creates supportive responses based on emotion and applies crisis-safe fallback messages.</td>
+                </tr>
+                <tr>
+                    <td>Chat History</td>
+                    <td>Stores user message, bot reply, emotion, and timestamp in SQLite for later retrieval.</td>
+                </tr>
+                <tr>
+                    <td>Avatar Mood Display</td>
+                    <td>Updates the visible emoji/avatar according to the detected emotional state.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="page">
+        <h2>Methodology and Working</h2>
+        <ol>
+            <li>User creates an account or logs into the system.</li>
+            <li>The user enters a message in the chat input box.</li>
+            <li>The frontend sends the message to the Flask backend through the `/api/chat` endpoint.</li>
+            <li>The backend passes the message to the sentiment analysis module.</li>
+            <li>The emotion is classified as happy, sad, angry, or neutral.</li>
+            <li>The chatbot prepares a suitable supportive reply.</li>
+            <li>The original message, detected emotion, bot response, and timestamp are stored in SQLite.</li>
+            <li>The frontend displays the latest reply, emotion badge, timestamp, and updated avatar state.</li>
+        </ol>
+
+        <h2>Algorithm Used</h2>
+        <h3>Sentiment Analysis Logic</h3>
+        <p>
+            The application uses TextBlob sentiment polarity along with keyword matching for stronger emotional classification. If positive polarity is high, the text is treated as happy. If strong negative or sadness-related words are found, the text is marked as sad. If anger-related words are present, the system classifies the message as angry. Otherwise, the message is treated as neutral.
+        </p>
+
+        <h3>Response Generation Logic</h3>
+        <p>
+            The response generator first checks whether the message contains sensitive crisis-related phrases. If such content is detected, the system returns a safe guidance message encouraging immediate real-world help. If no crisis terms are present, the chatbot generates a response using predefined supportive statements or optional OpenAI API integration.
+        </p>
+
+        <h2>Database Design</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Table Name</th>
+                    <th>Fields</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>users</td>
+                    <td>id, username, password_hash, created_at</td>
+                </tr>
+                <tr>
+                    <td>chats</td>
+                    <td>id, user_id, user_message, bot_response, emotion, timestamp</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Project File Structure</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Folder/File</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>backend/app.py</td>
+                    <td>Main Flask application entry point.</td>
+                </tr>
+                <tr>
+                    <td>backend/auth.py</td>
+                    <td>Signup, login, logout, and session routes.</td>
+                </tr>
+                <tr>
+                    <td>backend/chat.py</td>
+                    <td>Chat submission and history APIs.</td>
+                </tr>
+                <tr>
+                    <td>backend/emotion.py</td>
+                    <td>Emotion detection logic using sentiment and keywords.</td>
+                </tr>
+                <tr>
+                    <td>backend/responses.py</td>
+                    <td>Supportive response and crisis fallback generation.</td>
+                </tr>
+                <tr>
+                    <td>database/schema.sql</td>
+                    <td>Database schema for users and chats tables.</td>
+                </tr>
+                <tr>
+                    <td>frontend/index.html, style.css, script.js</td>
+                    <td>User interface, styling, and frontend logic.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="page">
+        <h2>Implementation Details</h2>
+        <h3>Frontend</h3>
+        <p>
+            The frontend was developed using HTML, CSS, and JavaScript. It includes separate authentication and chat panels, responsive chat bubbles, timestamp formatting, dynamic emotion badges, and a mood avatar panel. The design follows a modern messaging layout to improve readability and user engagement.
+        </p>
+
+        <h3>Backend</h3>
+        <p>
+            The backend was developed using Python Flask. APIs were created for authentication, chat messaging, session restoration, and chat history retrieval. Session-based login prevents unauthorized access to chat endpoints, and password security is maintained using hashing functions provided by Werkzeug.
+        </p>
+
+        <h3>Security Features</h3>
+        <ul>
+            <li>Password hashing using secure hash functions</li>
+            <li>Session-based access control</li>
+            <li>Input validation for login, signup, and chat</li>
+            <li>Crisis-response fallback for sensitive user messages</li>
+        </ul>
+
+        <h2>Testing</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Test Case</th>
+                    <th>Input</th>
+                    <th>Expected Output</th>
+                    <th>Result</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>User Signup</td>
+                    <td>Valid username and password</td>
+                    <td>Account created and user logged in</td>
+                    <td>Passed</td>
+                </tr>
+                <tr>
+                    <td>User Login</td>
+                    <td>Existing username and correct password</td>
+                    <td>Login successful and chat panel visible</td>
+                    <td>Passed</td>
+                </tr>
+                <tr>
+                    <td>Sad Emotion Detection</td>
+                    <td>"I feel sad today"</td>
+                    <td>Emotion shown as sad and supportive reply returned</td>
+                    <td>Passed</td>
+                </tr>
+                <tr>
+                    <td>Chat History</td>
+                    <td>Relogin after sending messages</td>
+                    <td>Previous chat messages displayed</td>
+                    <td>Passed</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Output Screens</h2>
+        <div class="screenshot-box">Screenshot 1: Login Page of the AI Emotional Support Chatbot</div>
+        <div class="screenshot-box">Screenshot 2: Signup Page for New User Registration</div>
+        <div class="screenshot-box">Screenshot 3: Chat Interface Showing Sad Emotion Detection and Supportive Reply</div>
+        <p class="caption">The screenshots above can be replaced with exported images from the running application if your college expects image attachments inside the report.</p>
+    </section>
+
+    <section class="page">
+        <h2>Advantages</h2>
+        <ul>
+            <li>Provides supportive responses based on the emotional tone of the user.</li>
+            <li>Offers a user-friendly interface with modern chat interaction.</li>
+            <li>Maintains chat history for later review.</li>
+            <li>Uses lightweight technologies that are easy to install and demonstrate.</li>
+            <li>Shows practical application of AI and NLP in mental wellness support systems.</li>
+        </ul>
+
+        <h2>Limitations</h2>
+        <ul>
+            <li>The chatbot understands only text input and not voice or facial expressions.</li>
+            <li>Emotion detection is based on simple sentiment analysis and may not capture all nuances.</li>
+            <li>The system is not a replacement for professional counseling or emergency services.</li>
+            <li>SQLite is suitable for academic use but not ideal for large-scale production deployment.</li>
+        </ul>
+
+        <h2>Future Enhancements</h2>
+        <ul>
+            <li>Voice input and speech-based responses</li>
+            <li>Real-time therapist or counselor integration</li>
+            <li>Mood tracking charts and analytics dashboard</li>
+            <li>Mobile application support</li>
+            <li>Advanced large language model integration with personalization</li>
+        </ul>
+
+        <h2>Conclusion</h2>
+        <p>
+            The AI-Powered Emotional Support Chatbot with Sentiment Analysis successfully demonstrates how artificial intelligence and Natural Language Processing can be applied to create a supportive digital assistant. The project integrates full-stack web development, database connectivity, authentication, sentiment classification, and a visually interactive interface into one practical solution. The final application is meaningful, technically complete, and suitable for academic project demonstration as it solves a real-world problem through accessible and modern technology.
+        </p>
+
+        <h2>References</h2>
+        <ol>
+            <li>Flask Official Documentation</li>
+            <li>Python Official Documentation</li>
+            <li>SQLite Documentation</li>
+            <li>TextBlob Documentation</li>
+            <li>OpenAI API Documentation</li>
+        </ol>
+
+        <p class="footer-note">Prepared as a college submission report for the project implemented in the emotional-support-chatbot workspace.</p>
+    </section>
+</body>
+</html>
